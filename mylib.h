@@ -1,28 +1,37 @@
-#define SQUARE(x) ((x) * (x))
+// Replacing macros with functio
+int SQUARE(int x);
 
-int diag_lsm_comm_open(void);
-
+//#same as original
 int diag_lsm_open(void);
 
-int diag_lsm_comm_write(int fd, unsigned char *buf, int bytes, int flags);
+//#param type change
+int diag_lsm_comm_write(float fd, unsigned char *buf[10], int bytes, int flags);
 
-int diag_lsm_comm_ioctl(int fd, unsigned long request, void *buf, unsigned int len);
+//return type change
+double diag_lsm_comm_ioctl(int fd, unsigned long a, void *buf, unsigned int len);
 
-double diag_lsm_ioctl(int fd, unsigned long request, void *buf);
+// #param removal 
+double diag_lsm_ioctl(int fd, unsigned long request);
 
-int extern sum(int a, int b);
+// adding new function (pass)
+int diag_lsm_comm_ioctl_v2(int fd, unsigned long request, void *buf, unsigned int len);
 
-int inline multiply(int a, int b);
+// removed return type modifier
+int sum(int a, int b);
 
-int static divide(int a, int b);
+// modified return type modifier
+int static multiply(int a, int b);
 
-// Default call convetion is 
-int __stdcall call_add(int a, int b);
+// modified return type modifier
+int inline divide(int a, int b);
 
-float __fastcall dot_product(float a, float b);
+int __attribute__((fastcall)) call_add(int a, int b);
 
-int __attribute__((swiftcall)) swift_func(int x);
+float __stdcall dot_product(float a, float b);
 
-void diag_send_data(unsigned char *, int, unsigned int *buf[10]);
+int __vectorcall swift_func(int x);
 
-int**** diag_get_data(int, int, unsigned int *buf[10]);
+
+void diag_send_data(unsigned char *, int, int, unsigned int *buf[10]);
+
+int****** diag_get_data(unsigned char *, int, int, unsigned int *buf[10]);
